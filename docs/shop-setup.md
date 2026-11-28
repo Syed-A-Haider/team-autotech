@@ -8,7 +8,7 @@ Never paste a token, password or API key into the repo, a ticket, a PR or a chat
 
 - [ ] Create the Shopify store with Syd's business email. Syd is the owner and pays
 - [ ] Plan: Basic (check the current plan names and prices on signup)
-- [ ] Settings > Users: add Haider as staff (or a collaborator account), so access survives either of you leaving
+- Access (S5, decided 2026-11-28): Syd owns and pays, Haider uses Syd's account directly, so no staff or collaborator account is set up
 - [ ] Settings > Store details: legal business name, workshop address, phone and email, the same as on the site
 
 ## 2. Products (Syd)
@@ -67,9 +67,9 @@ Not legal advice. Shopify's templates are a starting point, Syd confirms the wor
 ## 8. Domain (Haider)
 
 - [ ] Screenshot every DNS record first (email and the main site depend on them)
-- [ ] At the DNS host, which is Fasthosts today (not GoDaddy), under Control Panel, Web Hosting, Advanced DNS (`hosting-and-dns.md`): add `shop` as a CNAME to `shops.myshopify.com`. Change nothing else. `www` already points to Vercel. Added 2026-11-28 (Haider). T7.12 later moves the whole zone to GoDaddy, so keep a copy of the records
-- [ ] Shopify > Settings > Domains > Connect existing domain: `shop.teamautotech.co.uk`, then make it the primary domain
-- [ ] Wait for the SSL certificate (can take up to 48 hours, check), then open `https://shop.teamautotech.co.uk`
+- [x] At the DNS host, which is Fasthosts today (not GoDaddy), under Control Panel, Web Hosting, Advanced DNS (`hosting-and-dns.md`): add `shop` as a CNAME to `shops.myshopify.com`. Change nothing else. `www` already points to Vercel. Added 2026-11-28 (Haider). T7.12 later moves the whole zone to GoDaddy, so keep a copy of the records
+- [x] Shopify > Settings > Domains > Connect existing domain: `shop.teamautotech.co.uk`. Store reported running on the subdomain, 2026-11-28 (Haider). Whether it is the primary domain was not stated
+- [x] SSL and loading: the store is up and running at `https://shop.teamautotech.co.uk` (Haider, 2026-11-28)
 - [ ] Check `https://teamautotech.co.uk` and business email still work
 
 ## 9. Storefront API for our shop pages (Haider, before T7.4)
