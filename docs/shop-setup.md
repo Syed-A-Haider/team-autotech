@@ -67,7 +67,7 @@ Not legal advice. Shopify's templates are a starting point, Syd confirms the wor
 ## 8. Domain (Haider)
 
 - [ ] Screenshot every DNS record first (email and the main site depend on them)
-- [ ] At the DNS host, which is Fasthosts today (not GoDaddy): add `shop` as a CNAME to `shops.myshopify.com`. Change nothing else. `www` already points to Vercel. Added 2026-11-28 (Haider). T7.12 later moves the whole zone to GoDaddy, so keep a copy of the records
+- [ ] At the DNS host, which is Fasthosts today (not GoDaddy), under Control Panel, Web Hosting, Advanced DNS (`hosting-and-dns.md`): add `shop` as a CNAME to `shops.myshopify.com`. Change nothing else. `www` already points to Vercel. Added 2026-11-28 (Haider). T7.12 later moves the whole zone to GoDaddy, so keep a copy of the records
 - [ ] Shopify > Settings > Domains > Connect existing domain: `shop.teamautotech.co.uk`, then make it the primary domain
 - [ ] Wait for the SSL certificate (can take up to 48 hours, check), then open `https://shop.teamautotech.co.uk`
 - [ ] Check `https://teamautotech.co.uk` and business email still work
