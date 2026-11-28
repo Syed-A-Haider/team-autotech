@@ -91,15 +91,16 @@ Page structure is data, the same way page content is. Three axes of variation, a
 | Coming-soon SEO              | `robots: { index: false }` until content lands                                                                    | A thin indexed page is worse for local SEO than no page                                                                                       |
 | Third-party embeds           | None on page load                                                                                                 | Reviews and map are static. Video uses the facade                                                                                             |
 
-## Shop (Phase 7, planned, not built)
+## Shop (Phase 7, link-only)
 
-Shopify owns products, stock, payments, tax, shipping, orders and emails. We never build checkout. The Stripe, Neon and Prisma plan is dropped. Plan and decisions: `tickets/T7-brief.md`, owner steps: `shop-setup.md`.
+The shop is a separate Shopify store on `shop.teamautotech.co.uk` (a CNAME, apex and email untouched), run by Syd's team. Shopify owns products, stock, payments, tax, shipping, orders, emails and checkout. This site has no shop code: no `/shop` route, no cart, no Storefront API and no environment variable. It only points at the store (decided 2026-11-28, which dropped the earlier plan to build our own `/shop` on the Storefront API). Plan and decisions: `tickets/T7-brief.md`, owner steps: `shop-setup.md`.
 
-- Option A (T7.1 to T7.3): a Shopify-hosted store on `shop.teamautotech.co.uk` (a CNAME, apex and email untouched). The nav `ShopLabel` (T6.4) becomes a plain link to it (T7.2), and old WooCommerce URLs get temporary redirects to it (T7.3, which revisits `KEPT_404_PREFIXES` in the T6.2 tests).
-- Option B (T7.4 to T7.10): `/shop` and `/shop/[handle]` prerendered with ISR (`revalidate = 300`) from the Storefront API through a server-only plain `fetch` client in `lib/shopify/`. The cart uses Server Actions and an `httpOnly` cookie, loaded after hydration, so no page reads cookies and pages stay static. Checkout is a link to Shopify's `cart.checkoutUrl`. Server-only env vars (`SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_TOKEN`, `SHOP_MODE`). `SHOP_MODE=hosted` keeps Option A live until the T7.10 cutover. Add to cart reuses `buttonVariantStyles` and `buttonSizeStyles` from `LinkButton`.
+- Link (T7.2): `SHOP_URL` in `constants.ts`. The nav `ShopLabel` (T6.4) becomes a plain same-tab link in the Navbar, the mobile menu and the Footer.
+- Redirects (T7.3): the old WooCommerce shop, basket, checkout, account and product URLs redirect permanently (308) to the store, from `SHOP_REDIRECTS` in `lib/redirects.ts`. This revisits `KEPT_404_PREFIXES` in the T6.2 tests.
+- The store's sitemap is submitted in Search Console (Haider, 2026-11-28). Our `sitemap.ts` never lists shop URLs.
 
 ## Domain
 
 teamautotech.co.uk is live on this site. It uses an A record and CNAME, not a registrar transfer, to avoid disrupting business email. It was connected early, out of the planned order, because the old WordPress site crashed, so the former T6.3 no longer exists. Consequences: old WordPress URLs already 404, and copy that was waiting for Syd's approval is public (see `status.md`).
 
-DNS and hosting today: the registrar is GoDaddy (registration only), the DNS records are hosted at Fasthosts, the site is on Vercel (Hobby plan, a stopgap) and business email is at Fasthosts. `www` is a CNAME to Vercel, the apex is an A record to Vercel, `shop` is a CNAME to `shops.myshopify.com`. The full record list, the records to leave alone and the cautions are in `hosting-and-dns.md`. A DNS change is made in the Fasthosts panel (Advanced DNS) until T7.12 moves the zone to GoDaddy.
+DNS and hosting today: the registrar is GoDaddy (registration only), the DNS records are hosted at Fasthosts, the site is on Vercel (Hobby plan, a stopgap) and business email is at Fasthosts. `www` is a CNAME to Vercel, the apex is an A record to Vercel, `shop` is a CNAME to `shops.myshopify.com`. The full record list, the records to leave alone and the cautions are in `hosting-and-dns.md`. A DNS change is made in the Fasthosts panel (Advanced DNS) until the optional T7.4 moves the zone to GoDaddy.

@@ -44,12 +44,12 @@ The site is fully static with no API routes or backend, so the only traffic is H
 
 ## Open items
 
-- Leave Vercel Hobby: Vercel Pro ($20 a month, not verified) or a free host that allows commercial use (Cloudflare Pages, Netlify). Only the two Vercel records at Fasthosts change. A shop makes this more pressing (T7 brief, S18).
-- Redirects from old WordPress URLs (T6.2 and T7.3 cover them in part).
+- Leave Vercel Hobby: Vercel Pro ($20 a month, not verified) or a free host that allows commercial use (Cloudflare Pages, Netlify). Only the two Vercel records at Fasthosts change. The shop is a separate Shopify store, so this site no longer sells anything, but a business site on a non-commercial plan is still a question to settle (not verified).
+- Redirects from old WordPress URLs (T6.2 covers the service pages, T7.3 the shop URLs).
 - Back up the WordPress files and database before cancelling that hosting.
 - Fix the existing DKIM warning in Fasthosts.
 - Check the Google Business Profile link (`search-console.md`).
 
 ## Planned change
 
-T7.12 moves the DNS zone from Fasthosts to GoDaddy. Because email stays at Fasthosts (above), Fasthosts stays an email supplier, so read the ticket's note on what that move does and does not achieve.
+T7.4 (optional, owner work) moves the DNS zone from Fasthosts to GoDaddy. Because email stays at Fasthosts (above), Fasthosts stays an email supplier, so read the ticket's note on what that move does and does not achieve.

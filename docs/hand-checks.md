@@ -1,6 +1,6 @@
 # Hand checks
 
-Checks only a person on a real device or tool can do. Created in T7.0, each T7 and T8 ticket adds its rows, T7.11 and T8.12 carry them out and records the result. Haider has no iPhone (see memory), so iOS rows are listed as not verified, never ticked. Playwright WebKit stands in for Safari's engine only.
+Checks only a person on a real device or tool can do. Created in T7.0, each T7 and T8 ticket adds its rows, T7.5 and T8.12 carry them out and records the result. Haider has no iPhone (see memory), so iOS rows are listed as not verified, never ticked. Playwright WebKit stands in for Safari's engine only.
 
 | Check                                                                                                                   | Who              | Ticket that adds it | Result |
 | ----------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------- | ------ |
@@ -15,10 +15,8 @@ Checks only a person on a real device or tool can do. Created in T7.0, each T7 a
 | 200% and 400% zoom (reflow), print preview                                                                              | Haider           | T8.8, T8.12         |        |
 | WhatsApp share preview of the home page on a phone, Facebook Sharing Debugger, Rich Results Test                        | Haider           | T8.7                |        |
 | securityheaders.com and Mozilla Observatory grades for the preview and production                                       | Haider           | T8.10               |        |
-| Android Chrome: our product page, basket drawer and checkout to the payment page (test mode), Google Pay shown          | Haider           | T7.8, T7.11         |        |
-| One real order through our pages after cutover, then refunded                                                           | Syd              | T7.10               |        |
-| NVDA: variant picker, Add to cart announcement, basket drawer                                                           | Haider           | T7.8, T8.8          |        |
+| Android Chrome: the nav "Shop" link opens the store and "Back to Team AutoTech" returns                                 | Haider           | T7.2, T7.5          |        |
 
 ## Not verified (no device)
 
-Apple Pay at checkout, the basket `dialog` on iOS Safari, iOS Safari `:active`, rubber-band scrolling at the top and bottom, the address bar collapsing during a reveal, momentum and snapping feel on a real iPhone, VoiceOver, iPhone widths 390 and 430. List them in the PR as not verified. An Android phone can check the PR preview for touch and scroll feel, but is not iOS.
+The nav "Shop" link and the store on iOS Safari, iOS Safari `:active`, rubber-band scrolling at the top and bottom, the address bar collapsing during a reveal, momentum and snapping feel on a real iPhone, VoiceOver, iPhone widths 390 and 430. List them in the PR as not verified. An Android phone can check the PR preview for touch and scroll feel, but is not iOS.
