@@ -20,7 +20,7 @@ The old site may already have a Search Console property, so check before adding 
 - [x] **Haider:** ask Syd (or whoever built the old site) whether a Search Console property for teamautotech.co.uk exists. If it does, ask for Owner access and skip to the last tick of this step. The old DNS TXT record may still be there, because only the website records were repointed
 - [x] **Haider:** only if no property exists. search.google.com/search-console > Add property > **Domain** > `teamautotech.co.uk`. Copy the TXT record
 - [x] **Haider:** send the TXT record to Syd (he does not read the repo)
-- [x] **Syd:** at the domain registrar, open DNS and add a **TXT** record. Host: `@`. Value: the text from Haider. Do not edit or delete any other record (email depends on them)
+- [x] **Syd:** at the DNS host (Fasthosts, not the GoDaddy registrar, see `hosting-and-dns.md`), open DNS and add a **TXT** record. Host: `@`. Value: the text from Haider. Do not edit or delete any other record (email depends on them)
 - [x] **Haider:** click **Verify**. If it fails, wait a few hours and retry (DNS can take up to a day)
 - [x] **Haider:** Settings > Users > add Syd's business Google account as **Owner**, so access survives either of you leaving
 
@@ -35,7 +35,7 @@ The old site may already have a Search Console property, so check before adding 
 
 - [x] Search Console > **Pages** > **Not found (404)**. Expect many old WordPress URLs on the first look, because Google still holds them
 - [x] An old URL that matches a page we have: add it to `src/lib/redirects.ts` (T6.2 rules)
-- [x] Shop, basket and account URLs: leave them as 404
+- [x] Shop, basket and account URLs: leave them as 404 until T7.3 redirects them to the store, then they need no action here
 
 ## 4. Google Business Profile website (Syd, once owner access arrives)
 

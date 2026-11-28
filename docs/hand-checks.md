@@ -15,7 +15,6 @@ Checks only a person on a real device or tool can do. Created in T7.0, each T7 a
 | 200% and 400% zoom (reflow), print preview                                                                              | Haider           | T8.8, T8.12         |        |
 | WhatsApp share preview of the home page on a phone, Facebook Sharing Debugger, Rich Results Test                        | Haider           | T8.7                |        |
 | securityheaders.com and Mozilla Observatory grades for the preview and production                                       | Haider           | T8.10               |        |
-| Shopify test-mode order, refund, and the order reaching the partner, emails received (hosted store)                     | Syd and Haider   | T7.1                |        |
 | Android Chrome: our product page, basket drawer and checkout to the payment page (test mode), Google Pay shown          | Haider           | T7.8, T7.11         |        |
 | One real order through our pages after cutover, then refunded                                                           | Syd              | T7.10               |        |
 | NVDA: variant picker, Add to cart announcement, basket drawer                                                           | Haider           | T7.8, T8.8          |        |
