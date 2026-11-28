@@ -91,10 +91,15 @@ Page structure is data, the same way page content is. Three axes of variation, a
 | Coming-soon SEO              | `robots: { index: false }` until content lands                                                                    | A thin indexed page is worse for local SEO than no page                                                                                       |
 | Third-party embeds           | None on page load                                                                                                 | Reviews and map are static. Video uses the facade                                                                                             |
 
-## Deferred (Phase 8)
+## Shop (Phase 7, planned, not built)
 
-Shop, basket, Stripe checkout, Neon Postgres via Vercel Marketplace, Prisma. `AddToBasketButton` will be a Client Component importing `buttonVariantStyles` and `buttonSizeStyles` from `LinkButton`. Until then the nav shows a non-clickable `ShopLabel` (T6.4). When the shop ships, it becomes a link to the new route (replace `ShopLabel` in `Navbar` and `MobileMenu`). The T6.2 redirects test lists `/shop` among the paths that must stay a 404 (`KEPT_404_PREFIXES`), so revisit that list in the same ticket.
+Shopify owns products, stock, payments, tax, shipping, orders and emails. We never build checkout. The Stripe, Neon and Prisma plan is dropped. Plan and decisions: `tickets/T7-brief.md`, owner steps: `shop-setup.md`.
+
+- Option A (T7.1 to T7.3): a Shopify-hosted store on `shop.teamautotech.co.uk` (a CNAME, apex and email untouched). The nav `ShopLabel` (T6.4) becomes a plain link to it (T7.2), and old WooCommerce URLs get temporary redirects to it (T7.3, which revisits `KEPT_404_PREFIXES` in the T6.2 tests).
+- Option B (T7.4 to T7.10): `/shop` and `/shop/[handle]` prerendered with ISR (`revalidate = 300`) from the Storefront API through a server-only plain `fetch` client in `lib/shopify/`. The cart uses Server Actions and an `httpOnly` cookie, loaded after hydration, so no page reads cookies and pages stay static. Checkout is a link to Shopify's `cart.checkoutUrl`. Server-only env vars (`SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_TOKEN`, `SHOP_MODE`). `SHOP_MODE=hosted` keeps Option A live until the T7.10 cutover. Add to cart reuses `buttonVariantStyles` and `buttonSizeStyles` from `LinkButton`.
 
 ## Domain
 
 teamautotech.co.uk is live on this site. It uses an A record and CNAME, not a registrar transfer, to avoid disrupting business email. It was connected early, out of the planned order, because the old WordPress site crashed, so the former T6.3 no longer exists. Consequences: old WordPress URLs already 404, and copy that was waiting for Syd's approval is public (see `status.md`).
+
+DNS and hosting today: the registrar is GoDaddy (registration only), the DNS records are hosted at Fasthosts, the site is on Vercel (Hobby plan, a stopgap) and business email is at Fasthosts. `www` is a CNAME to Vercel, the apex is an A record to Vercel, `shop` is a CNAME to `shops.myshopify.com`. The full record list, the records to leave alone and the cautions are in `hosting-and-dns.md`. A DNS change is made in the Fasthosts panel (Advanced DNS) until T7.12 moves the zone to GoDaddy.

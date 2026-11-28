@@ -143,7 +143,7 @@ export function MobileMenu({ categories }: MobileMenuProps) {
             About
           </Link>
 
-          {/* Shop is coming (Phase 8): a status, not a link */}
+          {/* Shop is coming (Phase 7): a status, not a link */}
           <ShopLabel className={shopRowClasses} />
 
           {/* Direct link to call */}

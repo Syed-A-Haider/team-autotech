@@ -83,7 +83,7 @@ export function Navbar({ categories }: NavbarProps) {
               About
             </Link>
 
-            {/* Shop is coming (Phase 8): a status, not a link */}
+            {/* Shop is coming (Phase 7): a status, not a link */}
             <ShopLabel className="text-sm font-medium" />
           </nav>
 
