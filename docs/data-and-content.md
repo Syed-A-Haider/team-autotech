@@ -28,7 +28,7 @@ For exact types, read `src/types/service.ts`. Do not copy shapes from this doc.
 ## `lib/service-themes.ts`
 
 - `CATEGORY_THEMES` is a `Record<Category, CategoryTheme>` using `satisfies`, so a missing category fails to compile
-- The fifth theme (Mechanical / Customisation) has a 45deg hatch motif and a PLACEHOLDER hero image (`/images/hero-background.jpg`). Swap it for `/images/services/mechanical.jpg` (Haider's photo, 500 KB or less) in `service-themes.ts`
+- The fifth theme (Mechanical / Customisation) has a 45deg hatch motif and the homepage photo as its hero image (`/images/hero-background.jpg`, kept by Haider's decision in T6.13). To use a real one, save it as `/images/services/mechanical.jpg` (2560 x 1097, 500 KB or less) and change `heroImage` in `service-themes.ts`
 - `CategoryTheme` fields: `eyebrow`, `heroImage`, `overlayClassName`, `motifClassName`
 - All values are literal Tailwind class strings. Single accent colour. Category identity comes from the hero, not from colour
 - No test for this file: `satisfies` already proves completeness
@@ -62,7 +62,7 @@ Flat named exports:
 - Every primary Call button (header, hero, mobile menu, `ContactLinks`, service hero) uses `PHONE_LANDLINE` and `TEL_LANDLINE_LINK` (T6.1). The mobile is for WhatsApp (`WHATSAPP_NUMBER`) and the Footer "(Mobile)" row only. Out of hours the landline redirects to the mobile
 - `OPENING_HOURS`, `SOCIAL_LINKS`, `GOOGLE_PROFILE_LINK`
 - Old WordPress URLs: to add a redirect, add the old slug to `SERVICE_SOURCES` in `lib/redirects.ts` (an alias under its service) or an entry to `ABOUT_REDIRECTS`. Lowercase, no trailing slash. Never list shop, account or WordPress system URLs. A new service needs its root-slug entry (a Vitest guard checks)
-- `YEARS_EXPERIENCE` (15, "15+ years" approved by Syd). Used by `AboutSnippet` and the About page. `WhyChooseUsSection` still hardcodes it (follow-up)
+- `YEARS_EXPERIENCE` (15, "15+ years" approved by Syd). Used by `AboutSnippet`, the About page and `WhyChooseUsSection` (T6.13), so the number changes in one place
 - `MAPS_EMBED_SRC`, `MAPS_DIRECTIONS_LINK`, both derived from `ADDRESS`
 
 Never retype contact details elsewhere. Import them.

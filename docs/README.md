@@ -20,7 +20,7 @@ The code is the source of truth. If a doc and the code disagree, trust the code 
 | `search-console.md`       | Owner checklist for Google: verify the domain, submit the sitemap, watch the 404 report, set the Business Profile link. Also says why the sitemap exists (T6.3)                                                                         |
 | `dependency-upgrades.md`  | Upgrading `next` or another runtime dependency: safety net, baseline and snapshot, rollback, and the T4.5 record                                                                                                                        |
 | `project.md`              | Business context, stakeholder rules, confirmed product decisions                                                                                                                                                                        |
-| `tickets/`                | One short brief per ticket (for example `T4.1.md`), added by Haider before the ticket starts. Delete each one when its ticket is done (`T6-content.md` holds T6.7 to T6.14, delete a section per merge)                                 |
+| `tickets/`                | One short brief per ticket (for example `T4.1.md`), added by Haider before the ticket starts. Delete each one when its ticket is done. The folder is empty now (T6 is closed)                                                           |
 | `content/`                | Source copy briefs from the old site, one per service, plus `_template.md` (new brief), `_standard.md` (the AI content standard) and `_review.md` (the review tracker and questions for Syd). Read the standard before writing any copy |
 
 ## Not included on purpose
