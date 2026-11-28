@@ -52,7 +52,7 @@ The accent hex is provisional until Syd supplies the final logo (the current `pu
 ## Services dropdown (T6.5)
 
 - Five columns from `lg`: `grid-cols-5` with `gap-x-5 p-6` at `lg` and `xl:gap-x-8 xl:p-8` (a column is about 173px at 1024 and 186px at 1280). The panel is a two-row grid (`grid-rows-[auto_1fr]`) and each column is `row-span-2 grid grid-rows-subgrid`, so the five lists start level even though the "Mechanical / Customisation" heading always wraps to two lines (the h3 is `self-end`). No new motif in the nav: motifs belong to service sections. Known cosmetic: "Ghost Immobiliser II" breaks onto three lines at 1024.
-- Category hero themes: four photos plus the fifth (Mechanical / Customisation) with a 45deg hatch motif at `foreground` 5%. Its photo is a placeholder (`hero-background.jpg`) until Haider supplies `mechanical.jpg`.
+- Category hero themes: four photos plus the fifth (Mechanical / Customisation) with a 45deg hatch motif at `foreground` 5%. Its photo is the homepage image (`hero-background.jpg`), kept by decision (T6.13).
 
 ## About page
 

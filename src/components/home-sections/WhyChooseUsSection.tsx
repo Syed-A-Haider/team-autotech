@@ -2,6 +2,7 @@ import { Award, ShieldCheck, BadgeCheck, type LucideIcon } from 'lucide-react';
 import { SiGoogle } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import { SectionWrapper } from '@/components/ui/SectionWrapper';
+import { YEARS_EXPERIENCE } from '@/lib/constants';
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT_DISPLAY } from '@/lib/reviews';
 import { WhyChooseUsCard } from './WhyChooseUsCard';
 
@@ -14,16 +15,14 @@ export interface WhyChooseUsItem {
 }
 
 export const sectionHeading = 'Built different. Driven by results.';
-export const sectionSubheading =
-  'Fifteen years tuning, securing and fixing vehicles across Lancashire - the numbers back it up.';
+export const sectionSubheading = `${YEARS_EXPERIENCE} years tuning, securing and fixing vehicles across Lancashire - the numbers back it up.`;
 
 export const whyChooseUsItems: WhyChooseUsItem[] = [
   {
     id: 'experience',
     icon: Award,
-    title: '15+ Years of Experience',
-    description:
-      'Over 15 years remapping, tuning and repairing vehicles across all major makes.',
+    title: `${YEARS_EXPERIENCE}+ Years of Experience`,
+    description: `Over ${YEARS_EXPERIENCE} years remapping, tuning and repairing vehicles across all major makes.`,
   },
   {
     id: 'ghost-installer',

@@ -41,8 +41,8 @@ export const CATEGORY_THEMES = {
     motifClassName:
       'bg-[repeating-linear-gradient(180deg,transparent_0px,transparent_5px,color-mix(in_srgb,var(--color-foreground)_5%,transparent)_6px)]',
   },
-  // Placeholder photo until Haider supplies /images/services/mechanical.jpg
-  // (500 KB or less), then swap it in here
+  // Homepage photo kept by decision (T6.13). To use a real one, save it as
+  // /images/services/mechanical.jpg (2560 x 1097, 500 KB or less) and swap it in here
   'Mechanical / Customisation': {
     eyebrow: 'Mechanical & Customisation',
     heroImage: '/images/hero-background.jpg',

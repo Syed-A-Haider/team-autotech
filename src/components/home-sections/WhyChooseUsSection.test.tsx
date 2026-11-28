@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
@@ -8,7 +8,20 @@ import {
   whyChooseUsItems,
 } from './WhyChooseUsSection';
 
+// A value other than 15, so the test fails unless the text is built from the constant
+vi.mock('@/lib/constants', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/constants')>()),
+  YEARS_EXPERIENCE: 99,
+}));
+
 describe('WhyChooseUsSection', () => {
+  it('Quotes the shared years of experience', () => {
+    expect(sectionSubheading).toContain('99 years');
+    const experience = whyChooseUsItems.find(({ id }) => id === 'experience');
+    expect(experience?.title).toBe('99+ Years of Experience');
+    expect(experience?.description).toContain('Over 99 years');
+  });
+
   it('Renders the section heading and subheading', () => {
     render(<WhyChooseUsSection />);
     expect(
