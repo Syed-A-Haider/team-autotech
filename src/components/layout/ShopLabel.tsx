@@ -10,7 +10,7 @@ interface ShopLabelProps {
 const tagClasses =
   'border-border text-muted rounded-full border px-1.5 py-0.5 text-[10px] font-medium';
 
-// Status label for the shop, which is not built yet (Phase 8). Deliberately not
+// Status label for the shop, which is not built yet (Phase 7). Deliberately not
 // a link or button: no role, no tabindex, no hover or press. Colour is a token,
 // never opacity, so the faded-element guard stays honest
 export function ShopLabel({ className }: ShopLabelProps) {

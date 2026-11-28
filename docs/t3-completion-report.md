@@ -64,7 +64,7 @@ Waiting on Syd:
 Technical (from `status.md` and PR bodies):
 
 - All three live pages still need Syd's approval (the domain went live early, so they are public while unapproved). If rejected, delete `status` to revert.
-- Homepage Popular grid: 4 of 6 cards lead to coming-soon pages. Revisit at T7.2 (the T6 content tickets write all 12 coming-soon pages, so this may be moot).
+- Homepage Popular grid: 4 of 6 cards lead to coming-soon pages. Revisit at T8.2 (the T6 content tickets write all 12 coming-soon pages, so this may be moot).
 - `LinkButton` primary text on `bg-accent` is about 3.1:1 contrast and fails AA. Fix once the real accent hex arrives.
 - `Service.body` is never rendered.
 - A missing video poster file is not caught by the build. `FEATURED_SERVICE_SLUGS` silently drops a misspelt slug. The `page.test.ts` noindex test passes vacuously once no coming-soon service exists.
