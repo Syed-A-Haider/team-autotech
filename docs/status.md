@@ -92,13 +92,14 @@ teamautotech.co.uk is live on this site. The old WordPress site crashed, so the 
 
 ## Next
 
-- T7.1 (Shopify store live on `shop.teamautotech.co.uk`, mostly owner work in `shop-setup.md`), then T7.2 and T7.3 in parallel. That is Option A, live. Then T8.1 (Firefox) beside T7.4, and Option B (T7.4 to T7.11) behind the `SHOP_MODE` switch until the T7.10 cutover. Phase 8 resumes at T8.2
+- T7.1 (Shopify store live on `shop.teamautotech.co.uk`, mostly owner work in `shop-setup.md`), then T7.2 and T7.3 in parallel. That is Option A, live. Then T8.1 (Firefox) beside T7.4, and Option B (T7.4 to T7.11) behind the `SHOP_MODE` switch until the T7.10 cutover. Phase 8 resumes at T8.2. T7.12 (DNS off Fasthosts) can run any time after T7.2, before T7.10
 - Shop answers (Haider, 2026-11-28): the products come from a partner company and are dropshipped (we never hold or post stock, so no pickup), the business is VAT registered (accountant to confirm), delivery is UK only at one flat rate, returns are the statutory 14 days with the customer paying postage unless faulty. Shopify account ownership (S5) is still to be confirmed. New questions S11 to S15 (who the partner is, how orders and stock reach Shopify, delivery times, returns route, rights to their photos) block going live. All are in `docs/tickets/T7-brief.md`. Start the Shopify Payments checks early, they can take days
+- DNS today (Haider, 2026-11-28): hosted at Fasthosts. `www` CNAME to Vercel, `shop` CNAME to `shops.myshopify.com`. Shopify reports GoDaddy as the domain manager. Where email is hosted is unknown (S16). Details in `architecture.md` (Domain)
 - Questions F1 to F10 for Haider, each with a default, are in `docs/tickets/T8-brief.md`. None blocks T8.1 or T8.2. Haider checks the T5.12 PR preview by hand: Android Chrome and desktop Firefox (scroll effects fall back to none there)
 
 ## Remaining
 
-Phases still to come: 7 the Shopify shop (T7.x, Option A then Option B), 8 audits and the ultrawide layout (T8.x). Phase 6 (Syd's change requests) is done, and why it ran in this order is in `t6-completion-report.md`. Both phases were planned in T7.0 (2026-11-28). The briefs in `docs/tickets/` are the source for each ticket's Stage 1: `T7-brief.md` (shop rules, order, questions S1 to S15) and `T7.1.md` to `T7.11.md`, `T8-brief.md` (shared rules), `T8-ultrawide.md` (design and test table) and `T8.1.md` to `T8.12.md`, plus `docs/shop-setup.md` and `docs/hand-checks.md`. Order: T7.1 to T7.3 (Option A), T8.1 beside T7.4, T7.4 to T7.11 (Option B), then T8.2 to T8.12. The Stripe, Neon and Prisma idea is dropped: Shopify owns products, payments and checkout.
+Phases still to come: 7 the Shopify shop (T7.x, Option A then Option B), 8 audits and the ultrawide layout (T8.x). Phase 6 (Syd's change requests) is done, and why it ran in this order is in `t6-completion-report.md`. Both phases were planned in T7.0 (2026-11-28). The briefs in `docs/tickets/` are the source for each ticket's Stage 1: `T7-brief.md` (shop rules, order, questions S1 to S17) and `T7.1.md` to `T7.12.md`, `T8-brief.md` (shared rules), `T8-ultrawide.md` (design and test table) and `T8.1.md` to `T8.12.md`, plus `docs/shop-setup.md` and `docs/hand-checks.md`. Order: T7.1 to T7.3 (Option A), T7.12 after T7.2, T8.1 beside T7.4, T7.4 to T7.11 (Option B), then T8.2 to T8.12. The Stripe, Neon and Prisma idea is dropped: Shopify owns products, payments and checkout.
 
 | Ticket | Scope                                                                                                                           |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -113,6 +114,7 @@ Phases still to come: 7 the Shopify shop (T7.x, Option A then Option B), 8 audit
 | T7.9   | Shop SEO: Product JSON-LD, product metadata, product sitemap                                                                    |
 | T7.10  | Cutover: production to headless, redirects to `/shop` (308), subdomain storefront points to `/shop`                             |
 | T7.11  | Close Phase 7: full run, hand checks, completion report                                                                         |
+| T7.12  | DNS hosting moves from Fasthosts to GoDaddy so only Vercel and GoDaddy remain (owner work, after T7.2, before T7.10)            |
 | T8.1   | Firefox project in Playwright, a `scrollTimeline` skip fixture, Firefox fixes, the WebKit flake and the documented worker count |
 | T8.2   | Responsive audit 320 to 1920 and `layout.spec.ts`, a geometry lock on today's narrow layouts. Fixes the 360px wrap              |
 | T8.3   | Ultrawide foundation: `ultra` breakpoint at 2000px, 2560 content cap, header, dropdown, footer, WhatsApp widget, test presets   |
