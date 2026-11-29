@@ -35,7 +35,7 @@ src/
     not-found.tsx              branded 404 for unmatched URLs and notFound() (T4.2)
     services/[slug]/page.tsx   generateStaticParams, generateMetadata
   components/
-    layout/    Navbar, MobileMenu (Client), ShopLabel, ServicesDropdown, ServicesDropdownLink (Client, blurs on click), Footer, WhatsAppWidget
+    layout/    Navbar, MobileMenu (Client), ServicesDropdown, ServicesDropdownLink (Client, blurs on click), Footer, WhatsAppWidget
     ui/        LinkButton, ServiceCard, PageHero, SectionWrapper, ContactLine, ReviewCard,
                PageTransition, SectionHeading, SectionShell, EnquiryBand, ContactLinks,
                ScrollProgress (decorative bar, rendered by ServicePageTemplate, T5.10)
@@ -95,7 +95,7 @@ Page structure is data, the same way page content is. Three axes of variation, a
 
 The shop is a separate Shopify store on `shop.teamautotech.co.uk` (a CNAME, apex and email untouched), run by Syd's team. Shopify owns products, stock, payments, tax, shipping, orders, emails and checkout. This site has no shop code: no `/shop` route, no cart, no Storefront API and no environment variable. It only points at the store (decided 2026-11-28, which dropped the earlier plan to build our own `/shop` on the Storefront API). Plan and decisions: `tickets/T7-brief.md`, owner steps: `shop-setup.md`.
 
-- Link (T7.2): `SHOP_URL` in `constants.ts`. The nav `ShopLabel` (T6.4) becomes a plain same-tab link in the Navbar, the mobile menu and the Footer.
+- Link (T7.2, done): `SHOP_URL` in `constants.ts`. The Navbar, the mobile menu and the Footer quick links each hold a plain same-tab `<a>` after About (no `ShopLabel` component, no `target`, no `rel`). The mobile link closes the menu on click, so Back from the store does not restore the page with the menu open.
 - Redirects (T7.3): the old WooCommerce shop, basket, checkout, account and product URLs redirect permanently (308) to the store, from `SHOP_REDIRECTS` in `lib/redirects.ts`. This revisits `KEPT_404_PREFIXES` in the T6.2 tests.
 - The store's sitemap is submitted in Search Console (Haider, 2026-11-28). Our `sitemap.ts` never lists shop URLs.
 

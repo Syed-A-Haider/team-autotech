@@ -15,6 +15,8 @@ import {
   OPENING_HOURS,
   SOCIAL_LINKS,
   GOOGLE_PROFILE_LINK,
+  SHOP_LABEL,
+  SHOP_URL,
 } from '@/lib/constants';
 
 import { SectionWrapper } from '@/components/ui/SectionWrapper';
@@ -27,6 +29,9 @@ const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
 ];
+
+const quickLinkClasses =
+  'text-muted hover:text-accent text-sm motion-safe:transition-colors';
 
 interface SocialLink {
   label: string;
@@ -111,14 +116,17 @@ export function Footer() {
             <ul className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-muted hover:text-accent text-sm motion-safe:transition-colors"
-                  >
+                  <Link href={link.href} className={quickLinkClasses}>
                     {link.label}
                   </Link>
                 </li>
               ))}
+              {/* Separate Shopify store: a plain link, same tab */}
+              <li>
+                <a href={SHOP_URL} className={quickLinkClasses}>
+                  {SHOP_LABEL}
+                </a>
+              </li>
             </ul>
           </nav>
 

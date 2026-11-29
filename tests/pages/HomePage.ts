@@ -73,8 +73,8 @@ export class HomePage {
   readonly aboutCtaLink: Locator;
   readonly navAboutLink: Locator;
   readonly navServicesButton: Locator;
-  // The "Shop, coming soon" status in the Main nav (plain text, not a link)
-  readonly navShopLabel: Locator;
+  // The Shop link in the Main nav, after About (T7.2)
+  readonly navShopLink: Locator;
   // First row of the Services dropdown (hidden until the button is hovered)
   readonly navDropdownLink: Locator;
   // Header call button on desktop, hidden below lg
@@ -143,7 +143,10 @@ export class HomePage {
     this.navServicesButton = mainNav.getByRole('button', {
       name: navLabels.services,
     });
-    this.navShopLabel = mainNav.getByText(SHOP_LABEL);
+    this.navShopLink = mainNav.getByRole('link', {
+      name: SHOP_LABEL,
+      exact: true,
+    });
     this.navDropdownLink = mainNav.getByRole('link').first();
     this.headerCallLink = page
       .getByRole('banner')

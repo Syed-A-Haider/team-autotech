@@ -36,7 +36,7 @@ The accent hex is provisional until Syd supplies the final logo (the current `pu
 - `PageHero`: flat text banner for simple pages
 - `HeroSection`: full-bleed homepage hero. Fixed height so the services grid stays visible
 - `ServiceHero`: themed, image-backed hero for service pages. Do not extend `PageHero` for this
-- `layout/ShopLabel` (T6.4): the "Shop" status after About in the desktop nav and the mobile menu. Plain text, never a link or button: no role, no `tabindex`, `cursor-default`, no `press`, no `underline-draw`, no hover. Muted token text (never `opacity-*`) with an outlined "Coming soon" pill in the shape of the dropdown's "Popular" tag, but muted, because accent would look clickable. The pill is `aria-hidden` and a `sr-only` " (coming soon)" follows the label, so a screen reader reads "Shop (coming soon)" once. Copy is `SHOP_LABEL`, `SHOP_TAG` and `SHOP_TAG_SR` in `constants.ts`. At 1024px the nav ends 32px before the call button, so it fits with no `min-w`. In T7.2 (Phase 7, Option A) the label becomes a plain link to the Shopify store and drops the pill
+- Shop link (T7.2, replaces the T6.4 `ShopLabel` status): a plain same-tab `<a>` to `SHOP_URL` (the separate Shopify store) after About in the desktop nav, the mobile menu and the Footer quick links. Each place uses its neighbours' classes: the nav `navItemClasses` (muted, `underline-draw`, no `press`), the menu `topLevelLinkClasses` with `close()` on click, the Footer `quickLinkClasses`. Colour is a token, never `opacity-*`. Plain text links take no `press`, as About does. No pill, no screen-reader suffix, no `target` or `rel`. At 1024px the nav still ends before the call button with no `min-w`. Copy is `SHOP_LABEL` in `constants.ts`
 
 ## Service page sections
 

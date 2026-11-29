@@ -5,8 +5,12 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { LinkButton } from '../ui/LinkButton';
-import { ShopLabel } from './ShopLabel';
-import { TEL_LANDLINE_LINK, PHONE_LANDLINE } from '@/lib/constants';
+import {
+  TEL_LANDLINE_LINK,
+  PHONE_LANDLINE,
+  SHOP_LABEL,
+  SHOP_URL,
+} from '@/lib/constants';
 import { serviceHref } from '@/lib/routes';
 import clsx from 'clsx';
 
@@ -25,12 +29,9 @@ interface MobileMenuProps {
   categories: MobileMenuCategories;
 }
 
-// Shared by Home and About
+// Shared by Home, About and Shop
 const topLevelLinkClasses =
   'border-border text-foreground border-b py-3 text-base font-medium';
-
-// Same row look as the links above, without text-foreground (ShopLabel is muted)
-const shopRowClasses = 'border-border border-b py-3 text-base font-medium';
 
 // A phone dials on a tap, so the number is only text from sm up (tablets)
 const CALL_NUMBER_STYLES = 'hidden sm:inline';
@@ -143,8 +144,11 @@ export function MobileMenu({ categories }: MobileMenuProps) {
             About
           </Link>
 
-          {/* Shop is coming (Phase 7): a status, not a link */}
-          <ShopLabel className={shopRowClasses} />
+          {/* Separate Shopify store: same tab. close() so Back from the store
+              does not restore the page with the menu open and scrolling locked */}
+          <a href={SHOP_URL} onClick={close} className={topLevelLinkClasses}>
+            {SHOP_LABEL}
+          </a>
 
           {/* Direct link to call */}
           <LinkButton
