@@ -6,8 +6,7 @@ import {
   TEL_LANDLINE_LINK,
   PHONE_LANDLINE,
   SHOP_LABEL,
-  SHOP_TAG,
-  SHOP_TAG_SR,
+  SHOP_URL,
 } from '@/lib/constants';
 import type { ServiceCategories } from '@/types/service';
 import userEvent from '@testing-library/user-event';
@@ -50,21 +49,19 @@ describe('Navbar', () => {
     );
   });
 
-  it('Renders the Shop label after About in the Main nav, as plain text', () => {
+  it('Renders Shop as a same-tab link to the shop after About in the Main nav', () => {
     render(<Navbar categories={mockCategories} />);
     const mainNav = within(screen.getByRole('navigation', { name: 'Main' }));
 
-    const shop = mainNav.getByText(SHOP_LABEL);
+    const shop = mainNav.getByRole('link', { name: SHOP_LABEL });
     const about = mainNav.getByRole('link', { name: 'About' });
 
-    expect(shop).toHaveTextContent(`${SHOP_LABEL}${SHOP_TAG_SR}`);
-    expect(mainNav.getByText(SHOP_TAG)).toHaveAttribute('aria-hidden', 'true');
+    expect(shop).toHaveAttribute('href', SHOP_URL);
+    expect(shop).not.toHaveAttribute('target');
     // Shop follows About in the DOM, so it follows it on screen and in tab order
     expect(about.compareDocumentPosition(shop)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
-    expect(mainNav.queryByRole('link', { name: /shop/i })).toBeNull();
-    expect(mainNav.queryByRole('button', { name: /shop/i })).toBeNull();
   });
 
   it('Renders the CTA with the phone number and correct href', () => {

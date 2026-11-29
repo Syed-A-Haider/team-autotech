@@ -2,6 +2,7 @@ import type { Locator } from '@playwright/test';
 import { test, expect } from './fixtures';
 import type { HomePage } from './pages/HomePage';
 import { lgViewport, viewports } from './config/testData';
+import { SHOP_URL } from '@/lib/constants';
 
 // T5.4: press, lift, sheen, nav underline and the WhatsApp pulse.
 // Every check reads computed style (the element or its ::before / ::after) or
@@ -33,6 +34,7 @@ const phonePressTargets: Target[] = [
 // Nav items that draw an underline from their own hover
 const underlineTargets: Target[] = [
   { name: 'About link', locate: (home) => home.navAboutLink },
+  { name: 'Shop link', locate: (home) => home.navShopLink },
   { name: 'Services button', locate: (home) => home.navServicesButton },
 ];
 
@@ -292,22 +294,26 @@ test.describe('Nav underline', { tag: '@interaction' }, () => {
   });
 });
 
-// T6.4: the Shop label is a status, so it must feel inert and never be faded
-test.describe('Shop label', { tag: '@interaction' }, () => {
+// T7.2: the Shop link goes to the separate Shopify store (T6.4 was a status)
+test.describe('Shop link', { tag: '@interaction' }, () => {
   test.use({ viewport: viewports.desktop });
 
-  test('shows a default cursor and is not see-through', async ({
+  test('shows a pointer cursor and is not see-through', async ({
     homePage,
     interactionAudit,
   }) => {
     // Assert - opacity is read here because the page-wide faded guard
     // only scans main and footer, never the header
-    const shop = homePage.navShopLabel;
-    expect(await interactionAudit.style(shop, 'cursor')).toBe('default');
+    const shop = homePage.navShopLink;
+    // A link keeps the browser's own cursor: Chromium computes "pointer",
+    // WebKit "auto", and both show the hand. The old label was "default"
+    expect(['pointer', 'auto']).toContain(
+      await interactionAudit.style(shop, 'cursor'),
+    );
     expect(await interactionAudit.style(shop, 'opacity')).toBe('1');
   });
 
-  test('Tab skips it, going from About to the call button', async ({
+  test('Tab goes from About to Shop, then to the call button', async ({
     homePage,
     interactionAudit,
     browserName,
@@ -323,6 +329,12 @@ test.describe('Shop label', { tag: '@interaction' }, () => {
     await homePage.page.keyboard.press('Tab');
 
     // Assert
+    await expect(homePage.navShopLink).toBeFocused();
+
+    // Act
+    await homePage.page.keyboard.press('Tab');
+
+    // Assert
     await expect(homePage.headerCallLink).toBeFocused();
   });
 
@@ -333,13 +345,35 @@ test.describe('Shop label', { tag: '@interaction' }, () => {
     await homePage.page.setViewportSize(lgViewport);
 
     // Act
-    const shop = await homePage.navShopLabel.boundingBox();
+    const shop = await homePage.navShopLink.boundingBox();
     const call = await homePage.headerCallLink.boundingBox();
 
-    // Assert - the label ends before the button starts, so nothing wraps or overlaps
+    // Assert - the link ends before the button starts, so nothing wraps or overlaps
     expect(shop).not.toBeNull();
     expect(call).not.toBeNull();
     expect(shop!.x + shop!.width).toBeLessThanOrEqual(call!.x);
+  });
+
+  test('a click lands on the shop host, in the same tab', async ({
+    homePage,
+  }) => {
+    // Arrange - the shop request is answered by a stub, so the live store
+    // is never reached
+    const shopUrl = new URL(SHOP_URL);
+    await homePage.page.route(`${shopUrl.origin}/**`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'text/html',
+        body: '<!doctype html><title>Stub shop</title>',
+      }),
+    );
+
+    // Act
+    await homePage.navShopLink.click();
+
+    // Assert
+    await homePage.page.waitForURL(shopUrl.href);
+    expect(homePage.page.url()).toBe(shopUrl.href);
   });
 });
 

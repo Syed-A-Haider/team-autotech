@@ -43,9 +43,8 @@ export const MAPS_DIRECTIONS_LINK = `https://www.google.com/maps/dir/?api=1&dest
 // Quoted on the home and About pages. Update here only
 export const YEARS_EXPERIENCE = 15;
 
-// "Shop" nav label (T6.4). The shop is Phase 7, so for now it is a status, not a link.
-// Shared by Navbar (Server) and MobileMenu (Client). The suffix is the screen
-// reader text, so "Shop" is read once as "Shop (coming soon)"
+// The Shopify store (T7.2). A separate site run by Syd's team, so the nav, mobile
+// menu and Footer link to it and T7.3 redirects the old shop URLs to it.
+// Here, not in a Server-only module, because MobileMenu is a Client file
 export const SHOP_LABEL = 'Shop';
-export const SHOP_TAG = 'Coming soon';
-export const SHOP_TAG_SR = ` (${SHOP_TAG.toLowerCase()})`;
+export const SHOP_URL = 'https://shop.teamautotech.co.uk';

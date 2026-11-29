@@ -6,8 +6,7 @@ import {
   TEL_LANDLINE_LINK,
   PHONE_LANDLINE,
   SHOP_LABEL,
-  SHOP_TAG,
-  SHOP_TAG_SR,
+  SHOP_URL,
 } from '@/lib/constants';
 
 const mockCategories: MobileMenuCategories = {
@@ -59,22 +58,34 @@ describe('MobileMenu', () => {
     expect(screen.getByRole('link', { name: 'About' })).toBeInTheDocument();
   });
 
-  it('Renders the Shop label after About, as plain text', async () => {
+  it('Renders Shop as a same-tab link to the shop after About', async () => {
     const user = userEvent.setup();
     render(<MobileMenu categories={mockCategories} />);
 
     await user.click(screen.getByRole('button', { name: 'Open menu' }));
 
-    const shop = screen.getByText(SHOP_LABEL);
+    const shop = screen.getByRole('link', { name: SHOP_LABEL });
     const about = screen.getByRole('link', { name: 'About' });
 
-    expect(shop).toHaveTextContent(`${SHOP_LABEL}${SHOP_TAG_SR}`);
-    expect(screen.getByText(SHOP_TAG)).toHaveAttribute('aria-hidden', 'true');
+    expect(shop).toHaveAttribute('href', SHOP_URL);
+    expect(shop).not.toHaveAttribute('target');
     expect(about.compareDocumentPosition(shop)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
-    expect(screen.queryByRole('link', { name: /shop/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /shop/i })).toBeNull();
+  });
+
+  it('Closes when the Shop link is clicked', async () => {
+    document.addEventListener('click', blockNavigation);
+    const user = userEvent.setup();
+    render(<MobileMenu categories={mockCategories} />);
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    await user.click(screen.getByRole('link', { name: SHOP_LABEL }));
+
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('Renders every category as an accordion summary', async () => {

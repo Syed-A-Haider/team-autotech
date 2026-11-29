@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { Footer } from './Footer';
 import {
@@ -7,6 +7,8 @@ import {
   GOOGLE_PROFILE_LINK,
   MAILTO_LINK,
   OPENING_HOURS,
+  SHOP_LABEL,
+  SHOP_URL,
   SOCIAL_LINKS,
   TEL_LANDLINE_LINK,
   TEL_MOBILE_LINK,
@@ -37,6 +39,22 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute(
       'href',
       '/about',
+    );
+  });
+
+  it('links to the shop after About in the footer navigation, in the same tab', () => {
+    render(<Footer />);
+    const footerNav = within(
+      screen.getByRole('navigation', { name: 'Footer' }),
+    );
+
+    const shop = footerNav.getByRole('link', { name: SHOP_LABEL });
+    const about = footerNav.getByRole('link', { name: 'About' });
+
+    expect(shop).toHaveAttribute('href', SHOP_URL);
+    expect(shop).not.toHaveAttribute('target');
+    expect(about.compareDocumentPosition(shop)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
     );
   });
 
