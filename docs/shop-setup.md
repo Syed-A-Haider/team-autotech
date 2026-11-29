@@ -1,14 +1,14 @@
 # Shop setup (owner checklist)
 
-For Haider and Syd. The shop runs on Shopify: Shopify holds products, stock, payments, tax, shipping, orders and emails. The products come from a partner company that ships them to the customer, so we never hold or post stock (dropshipping, section 5a). Our site never handles a payment. Planned in T7.0, carried out in T7.1 (hosted store) and T7.4 and T7.10 (our own shop pages). Tick and date each step. Anything marked "check" was not verified when written (2026-11-28): Shopify changes its screens and plans.
+For Haider and Syd. The shop runs on Shopify: Shopify holds products, stock, payments, tax, shipping, orders and emails. The products come from a partner company that ships them to the customer, so we never hold or post stock (dropshipping, section 5a). Our site never handles a payment. Planned in T7.0, carried out in T7.1. Since 2026-11-28 the store is a separate site run by Syd's team and this repo only links and redirects to it (T7.2 and T7.3), so the sections below are Syd's checklist inside Shopify and the repo does not track them. Tick and date each step. Anything marked "check" was not verified when written (2026-11-28): Shopify changes its screens and plans.
 
-Never paste a token, password or API key into the repo, a ticket, a PR or a chat. Tokens go into Vercel's environment variables only.
+Never paste a token, password or API key into the repo, a ticket, a PR or a chat. This site uses no Shopify token or environment variable.
 
 ## 1. Account and plan (Syd)
 
 - [ ] Create the Shopify store with Syd's business email. Syd is the owner and pays
 - [ ] Plan: Basic (check the current plan names and prices on signup)
-- [ ] Settings > Users: add Haider as staff (or a collaborator account), so access survives either of you leaving
+- Access (S5, decided 2026-11-28): Syd owns and pays, Haider uses Syd's account directly, so no staff or collaborator account is set up
 - [ ] Settings > Store details: legal business name, workshop address, phone and email, the same as on the site
 
 ## 2. Products (Syd)
@@ -17,13 +17,12 @@ Never paste a token, password or API key into the repo, a ticket, a PR or a chat
 - [ ] Photos and descriptions: only what the partner has agreed in writing we may use (S15). Otherwise write our own and take our own photos
 - [ ] Variants (size, colour, model) as options, each with its own stock figure, kept in step with the partner's stock (section 5a)
 - [ ] Each product's SKU matches the partner's code, so an order can be routed without guessing
-- [ ] Publish each product to both the Online Store and the Headless sales channel (step 9)
 
 ## 3. Payments (Syd)
 
 - [ ] Settings > Payments: Shopify Payments (cards, Apple Pay, Google Pay). Identity and bank checks can take days, start early
 - [ ] PayPal: only if customers ask
-- [ ] Keep test mode on until step 11
+- [ ] Keep test mode on until step 9
 
 ## 4. Tax and VAT (Syd with his accountant)
 
@@ -67,32 +66,17 @@ Not legal advice. Shopify's templates are a starting point, Syd confirms the wor
 ## 8. Domain (Haider)
 
 - [ ] Screenshot every DNS record first (email and the main site depend on them)
-- [ ] At the DNS host, which is Fasthosts today (not GoDaddy), under Control Panel, Web Hosting, Advanced DNS (`hosting-and-dns.md`): add `shop` as a CNAME to `shops.myshopify.com`. Change nothing else. `www` already points to Vercel. Added 2026-11-28 (Haider). T7.12 later moves the whole zone to GoDaddy, so keep a copy of the records
-- [ ] Shopify > Settings > Domains > Connect existing domain: `shop.teamautotech.co.uk`, then make it the primary domain
-- [ ] Wait for the SSL certificate (can take up to 48 hours, check), then open `https://shop.teamautotech.co.uk`
+- [x] At the DNS host, which is Fasthosts today (not GoDaddy), under Control Panel, Web Hosting, Advanced DNS (`hosting-and-dns.md`): add `shop` as a CNAME to `shops.myshopify.com`. Change nothing else. `www` already points to Vercel. Added 2026-11-28 (Haider). T7.4 (optional) later moves the whole zone to GoDaddy, so keep a copy of the records
+- [x] Shopify > Settings > Domains > Connect existing domain: `shop.teamautotech.co.uk`. Store reported running on the subdomain, 2026-11-28 (Haider). Whether it is the primary domain was not stated
+- [x] SSL and loading: the store is up and running at `https://shop.teamautotech.co.uk` (Haider, 2026-11-28)
 - [ ] Check `https://teamautotech.co.uk` and business email still work
 
-## 9. Storefront API for our shop pages (Haider, before T7.4)
-
-- [ ] Install the Headless sales channel and create a storefront
-- [ ] Permissions: product and collection read, inventory read, cart read and write (check the exact names on the permissions screen). Nothing else
-- [ ] Copy the private access token (server use) and the public one, straight into Vercel > Project > Settings > Environment Variables: `SHOPIFY_STORE_DOMAIN` (the `.myshopify.com` name), `SHOPIFY_STOREFRONT_TOKEN`. Production and Preview
-- [ ] `SHOP_MODE`: `hosted` on Production, `headless` on Preview
-- [ ] Locally: `vercel env pull .env.local` (git-ignored)
-
-## 10. Webhooks
-
-Not used yet. Our pages refresh product data every five minutes. A webhook is a later option.
-
-## 11. Test orders and go live (Syd and Haider)
+## 9. Test orders and go live (Syd and Haider)
 
 - [ ] In test mode: a test card order, a refund, and the order reaching the partner by the chosen route (S11). Check the emails Syd receives and their wording
 - [ ] Turn test mode off and remove the store password
 - [ ] One real low-value order, then refund it
 
-## 12. Cutover to our shop pages (T7.10)
+## 10. Search Console
 
-- [ ] Vercel Production: `SHOP_MODE=headless`, redeploy
-- [ ] Shopify: point the theme's storefront pages at `https://teamautotech.co.uk/shop`, keep checkout and account working (method chosen in T7.10)
-- [ ] One real order through our pages, then refund it
-- [ ] Rollback if needed: `SHOP_MODE=hosted`, redeploy, remove the theme redirect
+- [x] The store's sitemap, `https://shop.teamautotech.co.uk/sitemap.xml`, is submitted under the Search Console property for this domain (Haider, 2026-11-28)

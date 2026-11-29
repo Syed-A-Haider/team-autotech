@@ -1,6 +1,6 @@
 # T8 brief (read this before planning any T8 ticket)
 
-Written in T7.0 (2026-11-28) from an Opus planning pass. Phase 8 is audits plus the ultrawide layout. Phase 7 (the Shopify shop, `T7-brief.md`) runs first and is out of scope here, except where it changes a T8 ticket (see Interaction with T7). This brief holds the rules shared by every T8 ticket. Each ticket's own file (`T8.1.md` to `T8.12.md`, same folder) holds its goal, scope, facts, tasks, tests and questions. Read `status.md`, this brief, the ticket file, then only the docs the ticket names.
+Written in T7.0 (2026-11-28) from an Opus planning pass. Phase 8 is audits plus the ultrawide layout. Phase 7 (the Shopify shop, `T7-brief.md`) is link-only (a nav link and redirects to a separate store) and is out of scope here, except for the one nav link (see Interaction with T7). This brief holds the rules shared by every T8 ticket. Each ticket's own file (`T8.1.md` to `T8.12.md`, same folder) holds its goal, scope, facts, tasks, tests and questions. Read `status.md`, this brief, the ticket file, then only the docs the ticket names.
 
 Companion files: `T8-ultrawide.md` (the ultrawide design and the full test table, read for T8.3 to T8.6 and T8.2), `docs/hand-checks.md` (what only a person on a real device can check).
 
@@ -25,7 +25,7 @@ This brief and every ticket file are deleted at T8.12 (a ticket deletes its own 
 
 Why this order:
 
-- Phase 7 runs around it: T8.1 slots between the shop's Option A (T7.1 to T7.3) and Option B (T7.4 onward), in parallel with T7.4. T8.2 to T8.12 follow T7.11, so the lock and audits see the final header (with the cart button) and the shop pages.
+- Phase 7 is link-only (replanned 2026-11-28): T7.2 adds a "Shop" nav link and T7.3 adds redirects. T8.1 can start now, in parallel with them. T8.2 should wait for T7.2, so its lock covers the final header. T8.3 onward need nothing from Phase 7.
 - T8.1 first, so every later red-first test is proven on three engines and the WebKit flake stops blocking full runs.
 - T8.2 before any ultrawide work. Its `layout.spec.ts` is the proof that nothing below 2000px moved. Ultrawide cannot be reviewed safely without it.
 - Ultrawide (T8.3 to T8.6) next: it is Syd's priority. The foundation is its own ticket so the breakpoint contract is reviewed once.
@@ -97,20 +97,17 @@ Items 1 to 3 were checked by Haider's agent on the code and files (the image siz
 
 ## Interaction with T7
 
-The shop lands before T8.2, so these T8 tickets cover it too (each has a one-line "T7 impact" note):
+Phase 7 was replanned on 2026-11-28: the shop is a separate Shopify store, and this site only links and redirects to it. No shop pages, cart, API client or env vars were added, so the earlier shop impacts on T8 are gone. What remains (each ticket has a one-line "T7 impact" note):
 
-- T8.2: the lock includes `/shop`, one product page and the header cart button.
-- T8.3 to T8.6: ultra treatment for the header cart button, the product grid and the product page.
-- T8.7: `serializeJsonLd` and Product JSON-LD already exist (T7.9). Add LocalBusiness beside them and fold the shop metadata into `pageMetadata`.
-- T8.8: the basket drawer, variant picker, Add to cart live region and cart button join the audit.
-- T8.9: shop pages and the cart island join the measured set.
-- T8.10: Storefront calls are server-side, so the planned CSP should hold. Prove it on the shop pages and the drawer.
-- T8.12: adds the T7 rows in `hand-checks.md`.
-- The "no env vars" rule changed in T7.4 (server-only shop env vars). `buildCsp(env)` and the test presets must not assume an empty environment.
+- T8.2: take the lock after T7.2, so it covers the header with the "Shop" link.
+- T8.3 to T8.6: the "Shop" link is a plain nav item laid out like About, so no special case.
+- T8.8: the audit covers the new nav link.
+- T8.7, T8.9, T8.10: none. There is no product JSON-LD, no shop page to measure and no Shopify request for the CSP to allow. The "no env vars" rule still holds.
+- T8.12: the one T7 row in `hand-checks.md` (the Android click-through to the store).
 
 ## Open questions for Haider (answers are recorded here as they come)
 
-Each has a recommended default that Stage 1 of the owning ticket uses unless told otherwise. Numbered F. The shop's questions are S1 to S15 in `T7-brief.md`.
+Each has a recommended default that Stage 1 of the owning ticket uses unless told otherwise. Numbered F. The shop's questions (S1 onward) are in `T7-brief.md`, and most are Syd's inside Shopify.
 
 | #   | Question                                                                                                                                                                   | Default                                                                                           | Owner |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----- |
